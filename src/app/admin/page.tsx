@@ -11,6 +11,8 @@ interface ClickStat {
   created_at: string;
   total: number;
   last_7_days: number;
+  shares_total: number;
+  shares_7d: number;
 }
 
 type Tab = "queue" | "stats";
@@ -162,7 +164,7 @@ export default function AdminPage() {
       {tab === "stats" && (
         <div className="mt-6">
           <p className="mb-3 text-sm text-ink-700/70">
-            Apply-clicks per live job. Sorted by the last 7 days — the number you quote in employer
+            Apply-clicks and shares per live job. Sorted by recent activity — the numbers you quote in employer
             outreach.
           </p>
           {loading ? (
@@ -175,8 +177,10 @@ export default function AdminPage() {
                 <thead className="bg-sand-100 text-left text-xs uppercase tracking-wide text-ink-700/60">
                   <tr>
                     <th className="px-4 py-2.5">Role</th>
-                    <th className="px-4 py-2.5 text-right">Last 7 days</th>
-                    <th className="px-4 py-2.5 text-right">All-time</th>
+                    <th className="px-4 py-2.5 text-right">Clicks 7d</th>
+                    <th className="px-4 py-2.5 text-right">Clicks all</th>
+                    <th className="px-4 py-2.5 text-right">Shares 7d</th>
+                    <th className="px-4 py-2.5 text-right">Shares all</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -193,6 +197,8 @@ export default function AdminPage() {
                       </td>
                       <td className="px-4 py-3 text-right font-semibold text-pine-700">{s.last_7_days}</td>
                       <td className="px-4 py-3 text-right text-ink-700">{s.total}</td>
+                      <td className="px-4 py-3 text-right font-semibold text-amber-600">{s.shares_7d}</td>
+                      <td className="px-4 py-3 text-right text-ink-700">{s.shares_total}</td>
                     </tr>
                   ))}
                 </tbody>

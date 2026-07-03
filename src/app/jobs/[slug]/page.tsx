@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { supabase } from "@/lib/supabase";
 import { Job, JOB_TYPE_LABELS, SENIORITY_LABELS, formatSalary } from "@/lib/types";
 import ApplyButton from "@/components/ApplyButton";
+import ShareButton from "@/components/ShareButton";
 
 export const revalidate = 300;
 
@@ -105,11 +106,19 @@ export default async function JobPage({ params }: { params: { slug: string } }) 
         </div>
       )}
 
+      <div className="mt-5 flex items-center gap-3">
+        <span className="text-sm text-ink-700/60">Know someone who&rsquo;d be a fit?</span>
+        <ShareButton jobId={job.id} title={job.title} company={job.company} />
+      </div>
+
       <div className="prose-job mt-8 whitespace-pre-wrap text-ink-900">{job.description}</div>
 
       {/* We always link OUT to the real application — no pay-to-apply, ever. */}
       <div className="mt-10 rounded-card border border-sand-200 bg-white p-5">
-        <ApplyButton jobId={job.id} applyUrl={job.apply_url} company={job.company} />
+        <div className="flex flex-wrap items-center gap-3">
+          <ApplyButton jobId={job.id} applyUrl={job.apply_url} company={job.company} />
+          <ShareButton jobId={job.id} title={job.title} company={job.company} />
+        </div>
         <p className="mt-3 text-xs text-ink-700/60">
           You apply directly with the employer. We never ask for payment to apply.
         </p>

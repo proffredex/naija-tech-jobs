@@ -35,7 +35,8 @@ You need free accounts at **Supabase**, **Paystack** (test mode is fine to start
    - Row-level security is on: the public can only *read approved jobs*. Everything else goes through the server.
 3. (Optional but recommended) Run [`supabase/seed.sql`](supabase/seed.sql) to drop in 5 sample jobs so the board isn't empty while you build.
 4. Run [`supabase/click-tracking.sql`](supabase/click-tracking.sql) too — it adds the `job_clicks` table and the stats function that power apply-click analytics (see Extras).
-5. `npm run dev` → you should see the homepage with the seeded jobs.
+5. Run [`supabase/share-tracking.sql`](supabase/share-tracking.sql) — adds the `job_shares` table and upgrades the stats function to also count shares.
+6. `npm run dev` → you should see the homepage with the seeded jobs.
 
 **Files:** `supabase/schema.sql`, `src/lib/supabase.ts`, `src/lib/supabase-admin.ts`, `src/lib/types.ts`
 
@@ -176,5 +177,6 @@ Beyond the 6-week core, four things that make the board actually grow:
 - **Employer outreach templates** — `docs/employer-outreach.md`: a full cold-to-close email sequence with pricing framing, for landing your first paying employers.
 - **Vetting system** — `docs/vetting-checklist.md` is your 60-second-per-listing SOP; `/how-we-vet` is the public page that turns that vetting into trust-marketing you can share in communities.
 - **Apply-click analytics** — every "Apply" click is logged (`ApplyButton` → `/api/track-click` → `job_clicks`). The **Click stats** tab in `/admin` shows per-job counts for the last 7 days and all-time. That last-7-days number is exactly what you paste into outreach Template D ("your post got N clicks this week") to convert free posters into paying ones. Run `supabase/click-tracking.sql` once to enable it.
+- **Job sharing + share analytics** — each job page has a **Share** button (`ShareButton`): native share sheet on phones (WhatsApp, X, Messages), explicit buttons on desktop. Every share is logged by channel (`/api/track-share` → `job_shares`) and appears in the same `/admin` stats tab, so you can tell employers "your role was shared N times." Run `supabase/share-tracking.sql` once to enable it.
 
 

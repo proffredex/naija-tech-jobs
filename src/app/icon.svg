@@ -1,0 +1,15 @@
+<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Naija Tech Jobs icon">
+  <defs>
+    <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f6f5c"/>
+      <stop offset="1" stop-color="#0f3f31"/>
+    </linearGradient>
+  </defs>
+  <!-- squircle tile -->
+  <rect x="2" y="2" width="124" height="124" rx="30" fill="url(#pine)"/>
+  <!-- amber diagonal of the N (career-growth accent) -->
+  <path d="M36 38 L50 38 L92 94 L78 94 Z" fill="#f6b83f"/>
+  <!-- white verticals of the N -->
+  <rect x="36" y="38" width="14" height="56" rx="3" fill="#faf8f4"/>
+  <rect x="78" y="38" width="14" height="56" rx="3" fill="#faf8f4"/>
+</svg>
